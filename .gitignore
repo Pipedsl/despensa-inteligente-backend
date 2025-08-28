@@ -1,0 +1,8 @@
+# Ignorar carpetas de dependencias
+node_modules/
+generated/
+# Keep environment variables out of version control
+# Archivos de entorno y de configuración
+.env
+.DS_Store
+
