@@ -1,19 +1,25 @@
-import express from "express";
-import dotenv from "dotenv";
-import authRoutes from './auth/auth.route.js';
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import productRoutes from './routes/productRoutes.js';
 
 dotenv.config();
 
 const app = express();
 
-app.use(express.json());// Middleware para parsear el JSON del body
+app.use(cors());
+app.use(express.json());
 
-//Definr las rutas de la API
-app.use('/api/auth', authRoutes);
+// API de Productos Globales
+app.use('/api/productos', productRoutes);
 
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'OK', timestamp: new Date() });
+});
 
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
